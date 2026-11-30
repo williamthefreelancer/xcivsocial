@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'XCIV_THEME_VERSION', '0.3.6' );
+define( 'XCIV_THEME_VERSION', '0.3.7' );
 define( 'XCIV_THEME_DIR', get_template_directory() );
 define( 'XCIV_THEME_URI', get_template_directory_uri() );
 
@@ -21,3 +21,4 @@ require_once XCIV_THEME_DIR . '/app/Support/Autoloader.php';
 \XCIV\Theme\Support\ThemeSetup::init();
 \XCIV\Theme\Support\Assets::init();
 \XCIV\Theme\Support\PageSeeder::init();
+\XCIV\Theme\Support\NetworkSso::init();
