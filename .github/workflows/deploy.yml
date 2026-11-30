@@ -80,6 +80,7 @@ jobs:
           port: 22
           local_path: './wp-content/mu-plugins/*'
           remote_path: ${{ secrets.FTP_REMOTE_PATH }}/wp-content/mu-plugins/
-          sftp_only: true
+          # false so SSH can mkdir mu-plugins on first deploy
+          sftp_only: false
           delete_remote_files: false
           sftpArgs: '-o StrictHostKeyChecking=no'
