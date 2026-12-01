@@ -3833,7 +3833,7 @@ iframe.xciv-video__media {
 .xciv-account.xciv-dashboard .xciv-account__layout {
   margin-top: 1.25rem;
   gap: 1.5rem;
-  grid-template-columns: minmax(15rem, 0.78fr) minmax(0, 1.7fr);
+  grid-template-columns: minmax(16.5rem, 0.82fr) minmax(0, 1.7fr);
 }
 
 .xciv-account__aside {
@@ -3843,42 +3843,82 @@ iframe.xciv-video__media {
 
 .xciv-account-rail {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
-.xciv-account__identity .xciv-settings__identity {
-  border: 0;
-  background: transparent;
+.xciv-account__shell {
+  gap: 0;
   padding: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(165deg, rgba(129, 91, 90, 0.22) 0%, transparent 42%),
+    rgba(42, 31, 31, 0.78);
+}
+
+.xciv-account__identity {
   display: grid;
-  grid-template-columns: auto 1fr;
+  justify-items: center;
+  text-align: center;
   gap: 0.85rem;
-  align-items: center;
+  padding: 1.35rem 1.15rem 1.15rem;
+  border-bottom: 1px solid var(--xciv-line);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(196, 163, 90, 0.14), transparent 62%);
+}
+
+.xciv-account__avatar {
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 163, 90, 0.45);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(196, 163, 90, 0.28), transparent 55%),
+    linear-gradient(160deg, #3a2a2a 0%, #1f1717 100%);
+  box-shadow:
+    0 0 0 4px rgba(27, 19, 19, 0.55),
+    0 10px 28px rgba(0, 0, 0, 0.28);
+  animation: xciv-account-avatar-in 0.55s ease both;
+}
+
+.xciv-account__avatar-mark {
+  font-family: var(--xciv-font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--xciv-accent);
+  line-height: 1;
+}
+
+.xciv-account__identity-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .xciv-account__identity .xciv-dashboard__eyebrow {
-  margin-bottom: 0.15rem;
+  margin: 0;
 }
 
-.xciv-account__identity strong,
-.xciv-account__identity small {
+.xciv-account__name {
   display: block;
+  font-family: var(--xciv-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--xciv-ink);
+  overflow-wrap: anywhere;
 }
 
-.xciv-account__nav-panel {
-  padding-top: 1rem;
+.xciv-account__email {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
-.xciv-account__nav-panel .xciv-panel__head {
-  padding-bottom: 0.15rem;
-}
-
-.xciv-account__nav-panel .xciv-panel__title {
-  font-size: 1.15rem;
-}
-
-.xciv-account__nav-panel .xciv-panel__body {
-  padding-top: 0;
+.xciv-account__nav {
+  padding: 0.7rem 0.65rem 0.45rem;
 }
 
 .xciv-account__menu {
@@ -3890,41 +3930,111 @@ iframe.xciv-video__media {
 }
 
 .xciv-account__menu a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   color: var(--xciv-muted);
   text-decoration: none;
-  padding: 0.65rem 0.75rem;
-  border-left: 2px solid transparent;
-  border-radius: 0 0.35rem 0.35rem 0;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
-.xciv-account__menu a:hover,
+.xciv-account__menu-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  flex-shrink: 0;
+  color: rgba(196, 163, 90, 0.72);
+  transition: color 0.18s ease;
+}
+
+.xciv-account__menu-svg {
+  display: block;
+}
+
+.xciv-account__menu-label {
+  min-width: 0;
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
+}
+
+.xciv-account__menu a:hover {
+  color: var(--xciv-ink);
+  background: rgba(242, 239, 232, 0.045);
+  border-color: rgba(242, 239, 232, 0.06);
+  text-decoration: none;
+  transform: translateX(2px);
+}
+
+.xciv-account__menu a:hover .xciv-account__menu-icon {
+  color: var(--xciv-accent);
+}
+
 .xciv-account__menu .is-active a,
 .xciv-account__menu li.is-active a,
 .xciv-account__menu a[aria-current="page"] {
   color: var(--xciv-ink);
-  border-left-color: var(--xciv-accent);
-  background: rgba(196, 163, 90, 0.08);
+  background: rgba(196, 163, 90, 0.12);
+  border-color: rgba(196, 163, 90, 0.28);
+  box-shadow: inset 3px 0 0 var(--xciv-accent);
   text-decoration: none;
+}
+
+.xciv-account__menu .is-active a .xciv-account__menu-icon,
+.xciv-account__menu li.is-active a .xciv-account__menu-icon,
+.xciv-account__menu a[aria-current="page"] .xciv-account__menu-icon {
+  color: var(--xciv-accent);
+}
+
+.xciv-account__logout {
+  margin: 0.35rem 0.65rem 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--xciv-line);
+}
+
+.xciv-account__logout a {
+  width: 100%;
+  color: rgba(181, 168, 167, 0.92);
 }
 
 .xciv-account-rail__links {
   display: grid;
-  gap: 0.35rem;
-  padding: 0.15rem 0.15rem 0.35rem;
+  gap: 0.2rem;
+  padding: 0.15rem 0.2rem 0.25rem;
 }
 
 .xciv-account-rail__link {
   color: var(--xciv-muted);
   text-decoration: none;
-  font-size: 0.9rem;
-  padding: 0.35rem 0.55rem;
+  font-size: 0.86rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.4rem;
+  transition: color 0.18s ease, background 0.18s ease;
 }
 
 .xciv-account-rail__link:hover,
 .xciv-account-rail__link:focus-visible {
   color: var(--xciv-accent);
+  background: rgba(196, 163, 90, 0.06);
   text-decoration: none;
+}
+
+@keyframes xciv-account-avatar-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .xciv-account__content {
@@ -4418,8 +4528,26 @@ iframe.xciv-video__media {
     position: static;
   }
 
+  .xciv-account__identity {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    text-align: left;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 1.1rem 1.05rem;
+  }
+
+  .xciv-account__avatar {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .xciv-account__avatar-mark {
+    font-size: 1.45rem;
+  }
+
   .xciv-account__menu {
-    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
