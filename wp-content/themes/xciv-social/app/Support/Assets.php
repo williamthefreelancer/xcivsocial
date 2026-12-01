@@ -137,6 +137,18 @@ final class Assets {
 			'settings.js'
 		);
 
+		if ( wp_script_is( 'xciv-settings', 'enqueued' ) ) {
+			wp_localize_script(
+				'xciv-settings',
+				'xcivMemberSettings',
+				array(
+					'accountUrl' => esc_url_raw( rest_url( 'xciv/v1/member/account' ) ),
+					'profileUrl' => esc_url_raw( rest_url( 'xciv/v1/member/profile' ) ),
+					'restNonce'  => wp_create_nonce( 'wp_rest' ),
+				)
+			);
+		}
+
 		self::enqueue_template_script(
 			'page-templates/messages.php',
 			'xciv-messages',

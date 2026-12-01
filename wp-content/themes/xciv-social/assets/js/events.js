@@ -176,7 +176,7 @@
       city = city.trim().toLowerCase();
 
       var visible = 0;
-      eventList.querySelectorAll('.xciv-event-card').forEach(function (card) {
+      eventList.querySelectorAll('.xciv-event-card, .xciv-event-tile').forEach(function (card) {
         var scopes = (card.getAttribute('data-scope') || '').split(/\s+/);
         var matchScope = scopes.indexOf(scope) !== -1;
         var text = (card.textContent || '').toLowerCase();
@@ -435,7 +435,7 @@
 
   document.querySelectorAll('[data-create-event]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      window.alert('Create event shell is ready — wire your form/modal here.');
+      window.alert('Event hosting is coming soon. Browse For you or join a waitlist for now.');
     });
   });
 })();

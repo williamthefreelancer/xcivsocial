@@ -5,11 +5,14 @@
  * @package XCIV_Social
  */
 
+use XCIV\Theme\Support\MemberProfile;
+
 get_template_part( 'template-parts/member/require', 'member' );
 get_header();
 
 $current_user = wp_get_current_user();
-$display_name = $current_user->display_name ? $current_user->display_name : __( 'Member', 'xciv-social' );
+$profile      = MemberProfile::get( (int) $current_user->ID );
+$display_name = (string) ( $profile['display_name'] ?? ( $current_user->display_name ?: __( 'Member', 'xciv-social' ) ) );
 $initial      = strtoupper( substr( $display_name, 0, 1 ) );
 ?>
 <main id="main" class="xciv-shell xciv-settings xciv-settings--account" data-xciv-account-settings>
@@ -94,28 +97,28 @@ $initial      = strtoupper( substr( $display_name, 0, 1 ) );
 				<div class="xciv-panel__body">
 					<form class="xciv-form xciv-form--flush" data-account-notifications>
 						<label class="xciv-check xciv-check--card">
-							<input type="checkbox" name="notify_messages" checked>
+							<input type="checkbox" name="notify_messages" <?php checked( ! empty( $profile['notify_messages'] ) ); ?>>
 							<span>
 								<strong><?php esc_html_e( 'Direct messages', 'xciv-social' ); ?></strong>
 								<small class="xciv-muted"><?php esc_html_e( 'Alerts when members write you.', 'xciv-social' ); ?></small>
 							</span>
 						</label>
 						<label class="xciv-check xciv-check--card">
-							<input type="checkbox" name="notify_events" checked>
+							<input type="checkbox" name="notify_events" <?php checked( ! empty( $profile['notify_events'] ) ); ?>>
 							<span>
 								<strong><?php esc_html_e( 'Event reminders & RSVPs', 'xciv-social' ); ?></strong>
 								<small class="xciv-muted"><?php esc_html_e( 'Reminders before gatherings you joined.', 'xciv-social' ); ?></small>
 							</span>
 						</label>
 						<label class="xciv-check xciv-check--card">
-							<input type="checkbox" name="notify_connections">
+							<input type="checkbox" name="notify_connections" <?php checked( ! empty( $profile['notify_connections'] ) ); ?>>
 							<span>
 								<strong><?php esc_html_e( 'Connection requests', 'xciv-social' ); ?></strong>
 								<small class="xciv-muted"><?php esc_html_e( 'When someone wants to connect.', 'xciv-social' ); ?></small>
 							</span>
 						</label>
 						<label class="xciv-check xciv-check--card">
-							<input type="checkbox" name="notify_digest">
+							<input type="checkbox" name="notify_digest" <?php checked( ! empty( $profile['notify_digest'] ) ); ?>>
 							<span>
 								<strong><?php esc_html_e( 'Weekly network digest', 'xciv-social' ); ?></strong>
 								<small class="xciv-muted"><?php esc_html_e( 'A short weekly pulse of the room.', 'xciv-social' ); ?></small>
@@ -129,38 +132,32 @@ $initial      = strtoupper( substr( $display_name, 0, 1 ) );
 			<section class="xciv-panel" id="account-sessions">
 				<header class="xciv-panel__head">
 					<h2 class="xciv-panel__title"><?php esc_html_e( 'Sessions', 'xciv-social' ); ?></h2>
-					<p class="xciv-panel__desc"><?php esc_html_e( 'Devices currently signed in.', 'xciv-social' ); ?></p>
+					<p class="xciv-panel__desc"><?php esc_html_e( 'Device session management is coming soon.', 'xciv-social' ); ?></p>
 				</header>
 				<div class="xciv-panel__body">
 					<ul class="xciv-session-list">
 						<li>
 							<div>
-								<strong><?php esc_html_e( 'Windows · Chrome', 'xciv-social' ); ?></strong>
-								<small class="xciv-muted"><?php esc_html_e( 'This device · Active now', 'xciv-social' ); ?></small>
+								<strong><?php esc_html_e( 'This browser', 'xciv-social' ); ?></strong>
+								<small class="xciv-muted"><?php esc_html_e( 'Active now', 'xciv-social' ); ?></small>
 							</div>
 							<span class="xciv-pill"><?php esc_html_e( 'Current', 'xciv-social' ); ?></span>
 						</li>
-						<li>
-							<div>
-								<strong><?php esc_html_e( 'iPhone · Safari', 'xciv-social' ); ?></strong>
-								<small class="xciv-muted"><?php esc_html_e( 'Last active 2 days ago', 'xciv-social' ); ?></small>
-							</div>
-							<button type="button" class="xciv-btn xciv-btn--ghost" data-revoke-session><?php esc_html_e( 'Sign out', 'xciv-social' ); ?></button>
-						</li>
 					</ul>
+					<p class="xciv-muted" style="margin-top:0.85rem;"><?php esc_html_e( 'Use Log out in the user menu to end this session.', 'xciv-social' ); ?></p>
 				</div>
 			</section>
 
 			<section class="xciv-panel xciv-panel--danger" id="account-danger">
 				<header class="xciv-panel__head">
 					<h2 class="xciv-panel__title"><?php esc_html_e( 'Danger zone', 'xciv-social' ); ?></h2>
-					<p class="xciv-panel__desc"><?php esc_html_e( 'Irreversible membership actions.', 'xciv-social' ); ?></p>
+					<p class="xciv-panel__desc"><?php esc_html_e( 'Membership changes require admissions review for now.', 'xciv-social' ); ?></p>
 				</header>
 				<div class="xciv-panel__body">
-					<p class="xciv-muted"><?php esc_html_e( 'Deactivating hides your profile from the directory and pauses messages. Leaving the network permanently removes access.', 'xciv-social' ); ?></p>
+					<p class="xciv-muted"><?php esc_html_e( 'Self-serve deactivate / leave is coming soon. Contact admissions for account changes.', 'xciv-social' ); ?></p>
 					<div class="xciv-action-row">
-						<button type="button" class="xciv-btn xciv-btn--ghost" data-deactivate><?php esc_html_e( 'Deactivate membership', 'xciv-social' ); ?></button>
-						<button type="button" class="xciv-btn xciv-btn--danger" data-leave-network><?php esc_html_e( 'Leave network', 'xciv-social' ); ?></button>
+						<button type="button" class="xciv-btn xciv-btn--ghost" data-deactivate disabled><?php esc_html_e( 'Deactivate membership', 'xciv-social' ); ?></button>
+						<button type="button" class="xciv-btn xciv-btn--danger" data-leave-network disabled><?php esc_html_e( 'Leave network', 'xciv-social' ); ?></button>
 					</div>
 				</div>
 			</section>
