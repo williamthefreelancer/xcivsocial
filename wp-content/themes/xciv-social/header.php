@@ -43,7 +43,6 @@ $logo_url      = XCIV_THEME_URI . '/assets/img/xciv-logo.svg';
 						<a class="xciv-brand" href="<?php echo esc_url( home_url( '/dashboard/' ) ); ?>">
 							<img class="xciv-brand__logo" src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'XCIV Social', 'xciv-social' ); ?>" width="36" height="40">
 						</a>
-						<?php \XCIV\Theme\Support\ProductSwitcher::render(); ?>
 					</div>
 
 					<div class="xciv-user-menu" data-user-menu>
@@ -87,7 +86,6 @@ $logo_url      = XCIV_THEME_URI . '/assets/img/xciv-logo.svg';
 				<a class="xciv-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<img class="xciv-brand__logo" src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'XCIV Social', 'xciv-social' ); ?>" width="36" height="40">
 				</a>
-				<?php \XCIV\Theme\Support\ProductSwitcher::render(); ?>
 			</div>
 			<nav class="xciv-nav" aria-label="<?php esc_attr_e( 'Primary', 'xciv-social' ); ?>">
 				<a href="<?php echo esc_url( home_url( '/request-admission/' ) ); ?>"><?php esc_html_e( 'Request Admission', 'xciv-social' ); ?></a>

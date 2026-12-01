@@ -30,13 +30,6 @@ $items = array(
 		'also'  => array( 'event-calendar' ),
 	),
 	array(
-		'slug'     => 'services',
-		'url'      => 'https://thesuperninetyfoureventscompany.com',
-		'label'    => __( 'Services', 'xciv-social' ),
-		'icon'     => 'services',
-		'external' => true,
-	),
-	array(
 		'slug'  => 'people',
 		'url'   => home_url( '/people/' ),
 		'label' => __( 'People', 'xciv-social' ),
@@ -72,7 +65,6 @@ $render_icon = static function ( string $name ): void {
 		'dashboard' => '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
 		'feed'      => '<path d="M4 6h16M4 12h16M4 18h10"/>',
 		'events'    => '<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-		'services'  => '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
 		'people'    => '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><path d="M15 19c.3-1.8 1.6-3 3.5-3 1.4 0 2.5.7 3 1.8"/>',
 		'messages'  => '<path d="M4 5h16v11H8l-4 3V5z"/>',
 		'profile'   => '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>',
