@@ -1,6 +1,6 @@
 <?php
 /**
- * Consume signed SSO handoff tokens from the SNF Club Circuit portal.
+ * XCIV network SSO — consume partner tokens and issue handoffs to Club Circuit.
  *
  * Shared secret: prefer SNFCC_XCIV_SSO_SECRET in wp-config, else AUTH_KEY.
  *
@@ -14,20 +14,47 @@ namespace XCIV\Theme\Support;
 final class NetworkSso {
 
 	private const AUDIENCE      = 'xcivsocial';
-	private const REWRITE_VER   = '1.0.0';
+	private const REWRITE_VER   = '1.1.0';
 	private const NONCE_OPTION  = 'xciv_sso_used_nonces';
 	private const SOURCE_META   = '_xciv_sso_source';
 	private const EXTERNAL_META = '_xciv_sso_external_sub';
+
+	/**
+	 * Partner audiences Social can issue tokens for.
+	 *
+	 * @return array<string, array{label:string,consume_url:string}>
+	 */
+	private static function partners(): array {
+		$partners = array(
+			'snf-club-circuit' => array(
+				'label'       => __( 'Club Circuit', 'xciv-social' ),
+				'consume_url' => 'https://www.thesuperninetyfoureventscompany.com/sso/consume/',
+			),
+			'clubcircuit'      => array(
+				'label'       => __( 'Club Circuit', 'xciv-social' ),
+				'consume_url' => 'https://www.thesuperninetyfoureventscompany.com/sso/consume/',
+			),
+		);
+
+		/**
+		 * Filter outbound SSO partner audiences.
+		 *
+		 * @param array<string, array{label:string,consume_url:string}> $partners Partners.
+		 */
+		return apply_filters( 'xciv_sso_partners', $partners );
+	}
 
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register_rewrite' ) );
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		add_filter( 'query_vars', array( self::class, 'query_vars' ) );
 		add_action( 'template_redirect', array( self::class, 'maybe_consume' ), 1 );
+		add_action( 'template_redirect', array( self::class, 'maybe_handoff' ), 1 );
 	}
 
 	public static function register_rewrite(): void {
 		add_rewrite_rule( '^sso/consume/?$', 'index.php?xciv_sso_consume=1', 'top' );
+		add_rewrite_rule( '^sso/handoff/?$', 'index.php?xciv_sso_handoff=1', 'top' );
 	}
 
 	public static function maybe_flush_rewrites(): void {
@@ -44,6 +71,7 @@ final class NetworkSso {
 	 */
 	public static function query_vars( array $vars ): array {
 		$vars[] = 'xciv_sso_consume';
+		$vars[] = 'xciv_sso_handoff';
 		return $vars;
 	}
 
@@ -74,6 +102,70 @@ final class NetworkSso {
 		}
 
 		wp_safe_redirect( home_url( '/dashboard/' ) );
+		exit;
+	}
+
+	/**
+	 * Issue a signed handoff token to a partner site for the logged-in Social user.
+	 */
+	public static function maybe_handoff(): void {
+		$flag = get_query_var( 'xciv_sso_handoff' );
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
+		$is_path = is_string( $path ) && (bool) preg_match( '#/sso/handoff/?$#', $path );
+
+		if ( ! $flag && ! $is_path ) {
+			return;
+		}
+
+		$aud = isset( $_GET['aud'] ) ? sanitize_key( wp_unslash( (string) $_GET['aud'] ) ) : 'snf-club-circuit'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$partners = self::partners();
+		if ( ! isset( $partners[ $aud ] ) ) {
+			wp_safe_redirect( home_url( '/dashboard/' ) );
+			exit;
+		}
+
+		$requested = isset( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( (string) $_GET['redirect_to'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$consume   = $partners[ $aud ]['consume_url'];
+		if ( $requested && self::is_allowed_partner_redirect( $requested, $aud ) ) {
+			$consume = $requested;
+		}
+
+		if ( ! is_user_logged_in() ) {
+			$handoff = add_query_arg(
+				array(
+					'aud'         => $aud,
+					'redirect_to' => $consume,
+				),
+				home_url( '/sso/handoff/' )
+			);
+			wp_safe_redirect( wp_login_url( $handoff ) );
+			exit;
+		}
+
+		$user  = wp_get_current_user();
+		$token = self::create_token( $user, $aud );
+		if ( is_wp_error( $token ) ) {
+			wp_safe_redirect(
+				add_query_arg(
+					array(
+						'xciv_sso' => 'error',
+						'reason'   => $token->get_error_code(),
+					),
+					home_url( '/dashboard/' )
+				)
+			);
+			exit;
+		}
+
+		$target = add_query_arg(
+			array(
+				'token'  => $token,
+				'source' => 'xcivsocial',
+			),
+			$consume
+		);
+
+		wp_safe_redirect( $target );
 		exit;
 	}
 
@@ -120,6 +212,40 @@ final class NetworkSso {
 		do_action( 'wp_login', $user->user_login, $user );
 
 		return true;
+	}
+
+	/**
+	 * Create a short-lived signed handoff token for a partner audience.
+	 *
+	 * @return string|\WP_Error
+	 */
+	public static function create_token( \WP_User $user, string $audience ) {
+		$partners = self::partners();
+		if ( ! isset( $partners[ $audience ] ) ) {
+			return new \WP_Error( 'xciv_sso_aud', __( 'Unknown SSO audience.', 'xciv-social' ) );
+		}
+		if ( ! is_email( $user->user_email ) ) {
+			return new \WP_Error( 'xciv_sso_email', __( 'User is missing a valid email for SSO.', 'xciv-social' ) );
+		}
+
+		$payload = array(
+			'iss'   => self::AUDIENCE,
+			'aud'   => $audience,
+			'sub'   => (string) $user->ID,
+			'email' => $user->user_email,
+			'name'  => $user->display_name,
+			'iat'   => time(),
+			'exp'   => time() + 5 * MINUTE_IN_SECONDS,
+			'nonce' => wp_generate_password( 16, false, false ),
+		);
+
+		$body = wp_json_encode( $payload );
+		if ( ! is_string( $body ) || $body === '' ) {
+			return new \WP_Error( 'xciv_sso_encode', __( 'Unable to encode SSO token.', 'xciv-social' ) );
+		}
+
+		$sig = hash_hmac( 'sha256', $body, self::secret() );
+		return self::b64url_encode( $body ) . '.' . $sig;
 	}
 
 	/**
@@ -206,6 +332,33 @@ final class NetworkSso {
 		return $user instanceof \WP_User ? $user : new \WP_Error( 'xciv_sso_user', __( 'Unable to create SSO user.', 'xciv-social' ) );
 	}
 
+	private static function is_allowed_partner_redirect( string $url, string $audience ): bool {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		if ( ! is_string( $host ) || $host === '' ) {
+			return false;
+		}
+
+		$allowed_hosts = array(
+			'www.thesuperninetyfoureventscompany.com',
+			'thesuperninetyfoureventscompany.com',
+		);
+
+		/**
+		 * Filter allowed redirect hosts for outbound SSO.
+		 *
+		 * @param string[] $allowed_hosts Hosts.
+		 * @param string   $audience      Audience id.
+		 */
+		$allowed_hosts = apply_filters( 'xciv_sso_allowed_redirect_hosts', $allowed_hosts, $audience );
+
+		if ( ! in_array( strtolower( $host ), array_map( 'strtolower', $allowed_hosts ), true ) ) {
+			return false;
+		}
+
+		return (bool) preg_match( '#/sso/consume/?$#', $path );
+	}
+
 	private static function secret(): string {
 		if ( defined( 'SNFCC_XCIV_SSO_SECRET' ) && SNFCC_XCIV_SSO_SECRET ) {
 			return (string) SNFCC_XCIV_SSO_SECRET;
@@ -218,6 +371,10 @@ final class NetworkSso {
 			return (string) AUTH_KEY;
 		}
 		return wp_salt( 'auth' );
+	}
+
+	private static function b64url_encode( string $data ): string {
+		return rtrim( strtr( base64_encode( $data ), '+/', '-_' ), '=' );
 	}
 
 	private static function b64url_decode( string $data ): ?string {

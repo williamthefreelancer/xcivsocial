@@ -34,9 +34,11 @@ final class ProductSwitcher {
 				'short'    => __( 'Clubs', 'xciv-social' ),
 				'glyph'    => 'CC',
 				'blurb'    => __( 'Private events & reciprocal clubs', 'xciv-social' ),
-				'url'      => 'https://www.thesuperninetyfoureventscompany.com/',
+				'url'      => is_user_logged_in()
+					? home_url( '/sso/handoff/?aud=snf-club-circuit' )
+					: 'https://www.thesuperninetyfoureventscompany.com/',
 				'current'  => false,
-				'external' => true,
+				'external' => ! is_user_logged_in(),
 			),
 			array(
 				'id'       => 'superninetyfour',
