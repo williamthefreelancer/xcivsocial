@@ -1,6 +1,6 @@
 <?php
 /**
- * Sister-product switcher (Social / Courier / Super Ninety Four).
+ * Sister-product switcher (Social / Club Circuit / Super Ninety Four).
  *
  * @package XCIV_Social
  */
@@ -39,42 +39,12 @@ final class ProductSwitcher {
 				'external' => true,
 			),
 			array(
-				'id'       => 'courier',
-				'label'    => __( 'XCIV Courier', 'xciv-social' ),
-				'short'    => __( 'Courier', 'xciv-social' ),
-				'glyph'    => 'C',
-				'blurb'    => __( 'On-demand delivery & pickup', 'xciv-social' ),
-				'url'      => 'https://xcivcourier.com/',
-				'current'  => false,
-				'external' => true,
-			),
-			array(
 				'id'       => 'superninetyfour',
 				'label'    => __( 'Super Ninety Four', 'xciv-social' ),
 				'short'    => __( 'SN4', 'xciv-social' ),
 				'glyph'    => '94',
 				'blurb'    => __( 'Culture, drops & merch', 'xciv-social' ),
 				'url'      => 'https://www.superninetyfour.com/',
-				'current'  => false,
-				'external' => true,
-			),
-			array(
-				'id'       => 'litterpickup',
-				'label'    => __( 'Litter Pickup Service', 'xciv-social' ),
-				'short'    => __( 'Litter', 'xciv-social' ),
-				'glyph'    => 'L',
-				'blurb'    => __( 'Exterior litter pickup routes', 'xciv-social' ),
-				'url'      => 'https://www.litterpickupserviceatsuperninetyfour.com/',
-				'current'  => false,
-				'external' => true,
-			),
-			array(
-				'id'       => 'holdings',
-				'label'    => __( 'SUPR XCIV Holdings', 'xciv-social' ),
-				'short'    => __( 'Holdings', 'xciv-social' ),
-				'glyph'    => 'H',
-				'blurb'    => __( 'Parent company & platforms', 'xciv-social' ),
-				'url'      => 'https://www.suprxcivplatformholdings.com/',
 				'current'  => false,
 				'external' => true,
 			),
