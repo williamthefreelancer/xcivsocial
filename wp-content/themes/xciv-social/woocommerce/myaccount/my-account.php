@@ -9,17 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="xciv-account__layout">
-	<?php
-	/**
-	 * My Account navigation.
-	 *
-	 * @since 2.6.0
-	 */
-	do_action( 'woocommerce_account_navigation' );
-	?>
-
-	<div class="woocommerce-MyAccount-content xciv-account__content">
+<div class="xciv-dashboard__layout xciv-account__layout">
+	<div class="xciv-dashboard__primary xciv-account__content woocommerce-MyAccount-content">
 		<?php
 		/**
 		 * My Account content.
@@ -29,4 +20,15 @@ defined( 'ABSPATH' ) || exit;
 		do_action( 'woocommerce_account_content' );
 		?>
 	</div>
+
+	<aside class="xciv-dashboard__aside xciv-account__aside">
+		<?php
+		/**
+		 * My Account navigation.
+		 *
+		 * @since 2.6.0
+		 */
+		do_action( 'woocommerce_account_navigation' );
+		?>
+	</aside>
 </div>
