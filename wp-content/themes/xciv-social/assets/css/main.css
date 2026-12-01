@@ -1,17 +1,22 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
 
 :root {
-  --xciv-bg: #0c0f12;
-  --xciv-bg-elevated: #151a1f;
+  --xciv-bg: #1b1313;
+  --xciv-bg-mid: #815b5a;
+  --xciv-bg-elevated: #2a1f1f;
   --xciv-ink: #f2efe8;
-  --xciv-muted: #9aa3ad;
+  --xciv-muted: #b5a8a7;
   --xciv-accent: #c4a35a;
-  --xciv-accent-ink: #0c0f12;
+  --xciv-accent-ink: #1b1313;
   --xciv-line: rgba(242, 239, 232, 0.12);
   --xciv-font-display: "Cormorant Garamond", "Times New Roman", serif;
   --xciv-font-body: "DM Sans", "Segoe UI", sans-serif;
   --xciv-space: clamp(1rem, 2vw, 1.75rem);
   --xciv-max: 72rem;
+  --xciv-bg-gradient:
+    radial-gradient(1200px 600px at 85% -8%, rgba(129, 91, 90, 0.55), transparent 58%),
+    radial-gradient(900px 520px at 0% 100%, rgba(129, 91, 90, 0.28), transparent 52%),
+    linear-gradient(165deg, #815b5a 0%, #1b1313 52%, #1b1313 100%);
 }
 
 *,
@@ -22,6 +27,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--xciv-bg);
 }
 
 body {
@@ -29,10 +35,8 @@ body {
   min-height: 100vh;
   font-family: var(--xciv-font-body);
   color: var(--xciv-ink);
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(196, 163, 90, 0.18), transparent 55%),
-    radial-gradient(900px 500px at 0% 100%, rgba(80, 110, 140, 0.2), transparent 50%),
-    var(--xciv-bg);
+  background: var(--xciv-bg-gradient);
+  background-attachment: fixed;
 }
 
 a {
@@ -65,7 +69,7 @@ a:hover {
   top: 0;
   z-index: 20;
   backdrop-filter: blur(10px);
-  background: rgba(12, 15, 18, 0.82);
+  background: rgba(27, 19, 19, 0.82);
   border-bottom: 1px solid var(--xciv-line);
 }
 
@@ -138,7 +142,7 @@ header .xciv-product-switcher__trigger {
   border-radius: 999px;
   background:
     linear-gradient(180deg, rgba(242, 239, 232, 0.06), rgba(242, 239, 232, 0.02)),
-    rgba(12, 15, 18, 0.55);
+    rgba(27, 19, 19, 0.55);
   color: var(--xciv-ink);
   font: inherit;
   font-size: 0.8rem;
@@ -374,7 +378,7 @@ header .xciv-product-switcher__check-spacer {
   padding: 5.25rem 0.6rem 1.5rem;
   border-right: 1px solid var(--xciv-line);
   background:
-    linear-gradient(180deg, rgba(21, 26, 31, 0.95), rgba(12, 15, 18, 0.98));
+    linear-gradient(180deg, rgba(42, 31, 31, 0.95), rgba(27, 19, 19, 0.98));
 }
 
 body.admin-bar .xciv-sidebar {
@@ -477,7 +481,7 @@ body.admin-bar .xciv-sidebar {
   gap: 0.65rem;
   padding: 0.25rem 0.45rem 0.25rem 0.25rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
   color: var(--xciv-ink);
   font: inherit;
   cursor: pointer;
@@ -517,7 +521,7 @@ body.admin-bar .xciv-sidebar {
   gap: 0.15rem;
   padding: 0.55rem;
   border: 1px solid var(--xciv-line);
-  background: #151a1f;
+  background: #2a1f1f;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   animation: xciv-rise 0.2s ease both;
 }
@@ -606,7 +610,7 @@ body.admin-bar .xciv-sidebar {
 
 .xciv-icon-btn:hover {
   border-color: var(--xciv-line);
-  background: rgba(12, 15, 18, 0.45);
+  background: rgba(27, 19, 19, 0.45);
 }
 
 .xciv-pill {
@@ -640,47 +644,45 @@ body.admin-bar .xciv-sidebar {
   position: relative;
   min-height: calc(100vh - 4.5rem);
   display: grid;
-  place-items: end start;
+  place-items: center;
   overflow: hidden;
 }
 
 .xciv-hero__plane {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(12, 15, 18, 0.15), rgba(12, 15, 18, 0.88)),
-    url("../img/hero.jpg") center / cover no-repeat,
-    linear-gradient(135deg, #1a222b, #0c0f12 60%);
+  background: var(--xciv-bg-gradient);
   animation: xciv-fade-in 1.2s ease both;
 }
 
 .xciv-hero__content {
   position: relative;
   z-index: 1;
-  width: min(100% - 2rem, 40rem);
-  margin: 0 auto 12vh 8vw;
+  width: min(100% - 2rem, 44rem);
+  margin: 0;
+  text-align: center;
   animation: xciv-rise 0.9s ease 0.15s both;
 }
 
 .xciv-hero__brand {
   font-family: var(--xciv-font-display);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  margin: 0 0 0.75rem;
+  font-size: clamp(3.25rem, 9vw, 6.5rem);
+  margin: 0 0 1rem;
   letter-spacing: 0.06em;
-  line-height: 0.95;
+  line-height: 0.92;
 }
 
 .xciv-hero__headline {
   font-family: var(--xciv-font-body);
   font-weight: 500;
-  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
-  margin: 0 0 0.75rem;
-  max-width: 28ch;
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  margin: 0 auto 0.85rem;
+  max-width: 32ch;
 }
 
 .xciv-hero__subhead {
   color: var(--xciv-muted);
-  margin: 0 0 1.75rem;
+  margin: 0 auto 1.75rem;
   max-width: 42ch;
   line-height: 1.55;
 }
@@ -758,7 +760,7 @@ body.admin-bar .xciv-sidebar {
   gap: 1rem;
   padding: 1.25rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
   animation: xciv-rise 0.45s ease both;
 }
 
@@ -794,7 +796,7 @@ body.admin-bar .xciv-sidebar {
   border: 1px solid var(--xciv-line);
   color: var(--xciv-muted);
   font-size: 0.85rem;
-  background: rgba(21, 26, 31, 0.45);
+  background: rgba(42, 31, 31, 0.45);
   transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
 }
 
@@ -917,7 +919,7 @@ body.admin-bar .xciv-sidebar {
   gap: 1rem;
   padding: 1.25rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
   animation: xciv-rise 0.45s ease both;
 }
 
@@ -1102,7 +1104,7 @@ a.xciv-avatar {
   min-height: 5.5rem;
   padding: 0.85rem 0.95rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(12, 15, 18, 0.55);
+  background: rgba(27, 19, 19, 0.55);
   color: var(--xciv-ink);
   font: inherit;
   line-height: 1.5;
@@ -1113,7 +1115,7 @@ a.xciv-avatar {
 .xciv-composer textarea:focus {
   outline: none;
   border-color: rgba(196, 163, 90, 0.55);
-  background: rgba(12, 15, 18, 0.75);
+  background: rgba(27, 19, 19, 0.75);
 }
 
 .xciv-composer__types {
@@ -1142,7 +1144,7 @@ a.xciv-avatar {
   gap: 0.35rem;
   padding: 0.25rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.55);
+  background: rgba(42, 31, 31, 0.55);
 }
 
 .xciv-feed-filters__btn {
@@ -1177,7 +1179,7 @@ a.xciv-avatar {
   gap: 1rem;
   padding: 1.25rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
   animation: xciv-rise 0.45s ease both;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -1253,7 +1255,7 @@ a.xciv-avatar {
   gap: 0.35rem;
   padding: 0.85rem 1rem;
   border-left: 2px solid var(--xciv-accent);
-  background: rgba(12, 15, 18, 0.45);
+  background: rgba(27, 19, 19, 0.45);
 }
 
 .xciv-feed-item__card-label {
@@ -1305,7 +1307,7 @@ a.xciv-avatar {
 .xciv-feed-action:hover {
   color: var(--xciv-ink);
   border-color: var(--xciv-line);
-  background: rgba(12, 15, 18, 0.4);
+  background: rgba(27, 19, 19, 0.4);
 }
 
 .xciv-feed-action.is-active {
@@ -1440,8 +1442,8 @@ a.xciv-avatar {
   overflow: hidden;
   border: 1px solid var(--xciv-line);
   background:
-    radial-gradient(ellipse at 70% 20%, rgba(196, 163, 90, 0.22), transparent 55%),
-    linear-gradient(160deg, #1a222a 0%, #0c0f12 55%, #151a1f 100%);
+    radial-gradient(ellipse at 70% 20%, rgba(129, 91, 90, 0.35), transparent 55%),
+    linear-gradient(160deg, #815b5a 0%, #1b1313 55%, #2a1f1f 100%);
 }
 
 .xciv-video__media,
@@ -1459,7 +1461,7 @@ iframe.xciv-video__media {
   inset: 0;
   border: 0;
   object-fit: unset;
-  background: #0c0f12;
+  background: #1b1313;
 }
 
 .xciv-video__poster {
@@ -1500,7 +1502,7 @@ iframe.xciv-video__media {
 }
 
 .xciv-video__frame.is-playing {
-  background: #0c0f12;
+  background: #1b1313;
 }
 
 .xciv-video__play {
@@ -1511,7 +1513,7 @@ iframe.xciv-video__media {
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(12, 15, 18, 0.28);
+  background: rgba(27, 19, 19, 0.28);
   cursor: pointer;
   z-index: 2;
   transition: background 0.2s ease;
@@ -1519,7 +1521,7 @@ iframe.xciv-video__media {
 
 .xciv-video__play:hover,
 .xciv-video__play:focus-visible {
-  background: rgba(12, 15, 18, 0.4);
+  background: rgba(27, 19, 19, 0.4);
 }
 
 .xciv-video__play[hidden] {
@@ -1538,7 +1540,7 @@ iframe.xciv-video__media {
   height: 3.5rem;
   border: 1px solid rgba(196, 163, 90, 0.55);
   border-radius: 50%;
-  background: rgba(12, 15, 18, 0.72);
+  background: rgba(27, 19, 19, 0.72);
   box-shadow: 0 0 0 1px rgba(242, 239, 232, 0.06);
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
@@ -1570,7 +1572,7 @@ iframe.xciv-video__media {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1rem;
-  background: linear-gradient(transparent, rgba(12, 15, 18, 0.88));
+  background: linear-gradient(transparent, rgba(27, 19, 19, 0.88));
   color: var(--xciv-muted);
   font-size: 0.82rem;
   letter-spacing: 0.04em;
@@ -1654,7 +1656,7 @@ iframe.xciv-video__media {
   gap: 0.15rem;
   padding: 0.3rem 0.15rem;
   border: 1px solid transparent;
-  background: rgba(12, 15, 18, 0.35);
+  background: rgba(27, 19, 19, 0.35);
   font-size: 0.82rem;
 }
 
@@ -1774,7 +1776,7 @@ iframe.xciv-video__media {
   align-items: start;
   padding: 1.2rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
   animation: xciv-rise 0.45s ease both;
   transition: border-color 0.2s ease;
 }
@@ -1866,13 +1868,13 @@ iframe.xciv-video__media {
 }
 
 .xciv-waitlist-dialog::backdrop {
-  background: rgba(8, 10, 12, 0.72);
+  background: rgba(20, 14, 14, 0.72);
 }
 
 .xciv-waitlist-dialog__panel {
   margin: 0;
   padding: 1.25rem;
-  background: rgba(21, 26, 31, 0.96);
+  background: rgba(42, 31, 31, 0.96);
 }
 
 .xciv-waitlist-dialog__head {
@@ -1962,7 +1964,7 @@ iframe.xciv-video__media {
   gap: 0.35rem;
   padding: 0.45rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(12, 15, 18, 0.45);
+  background: rgba(27, 19, 19, 0.45);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -2063,7 +2065,7 @@ iframe.xciv-video__media {
 .xciv-profile-hero {
   margin-bottom: 1.5rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
   overflow: hidden;
   animation: xciv-rise 0.45s ease both;
 }
@@ -2071,9 +2073,9 @@ iframe.xciv-video__media {
 .xciv-profile-hero__banner {
   height: 8.5rem;
   background:
-    linear-gradient(120deg, rgba(196, 163, 90, 0.28), transparent 55%),
-    linear-gradient(180deg, rgba(80, 110, 140, 0.35), rgba(12, 15, 18, 0.2)),
-    radial-gradient(600px 180px at 20% 0%, rgba(196, 163, 90, 0.25), transparent 60%);
+    linear-gradient(120deg, rgba(129, 91, 90, 0.55), transparent 55%),
+    linear-gradient(180deg, rgba(129, 91, 90, 0.35), rgba(27, 19, 19, 0.35)),
+    radial-gradient(600px 180px at 20% 0%, rgba(129, 91, 90, 0.4), transparent 60%);
 }
 
 .xciv-profile-hero__inner {
@@ -2246,7 +2248,7 @@ iframe.xciv-video__media {
   justify-items: start;
   padding: 1.1rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
 }
 
 .xciv-settings__identity {
@@ -2269,7 +2271,7 @@ iframe.xciv-video__media {
   gap: 0.25rem;
   padding: 0.75rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
 }
 
 .xciv-settings__nav a {
@@ -2301,7 +2303,7 @@ iframe.xciv-video__media {
   align-items: flex-start !important;
   padding: 0.85rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(12, 15, 18, 0.35);
+  background: rgba(27, 19, 19, 0.35);
 }
 
 .xciv-check--card span {
@@ -2366,7 +2368,7 @@ iframe.xciv-video__media {
   grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
   min-height: calc(100vh - 9.5rem);
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.72);
+  background: rgba(42, 31, 31, 0.72);
   overflow: hidden;
 }
 
@@ -2452,7 +2454,7 @@ iframe.xciv-video__media {
   width: 100%;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(12, 15, 18, 0.55);
+  background: rgba(27, 19, 19, 0.55);
   color: var(--xciv-ink);
   font: inherit;
 }
@@ -2480,7 +2482,7 @@ iframe.xciv-video__media {
 
 .xciv-dm__thread:hover,
 .xciv-dm__thread.is-active {
-  background: rgba(12, 15, 18, 0.55);
+  background: rgba(27, 19, 19, 0.55);
   border-color: var(--xciv-line);
 }
 
@@ -2501,7 +2503,7 @@ iframe.xciv-video__media {
   height: 0.65rem;
   border-radius: 50%;
   background: #6fbf8a;
-  border: 2px solid #151a1f;
+  border: 2px solid #2a1f1f;
 }
 
 .xciv-dm__online[hidden] {
@@ -2589,7 +2591,7 @@ iframe.xciv-video__media {
   border: 1px solid var(--xciv-line);
   color: var(--xciv-muted);
   font-size: 0.75rem;
-  background: rgba(12, 15, 18, 0.55);
+  background: rgba(27, 19, 19, 0.55);
 }
 
 .xciv-bubble {
@@ -2618,7 +2620,7 @@ iframe.xciv-video__media {
 
 .xciv-bubble--theirs {
   justify-self: start;
-  background: rgba(12, 15, 18, 0.65);
+  background: rgba(27, 19, 19, 0.65);
   border-color: var(--xciv-line);
   border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
 }
@@ -2635,7 +2637,7 @@ iframe.xciv-video__media {
   align-items: end;
   padding: 0.45rem 0.45rem 0.45rem 0.9rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(12, 15, 18, 0.55);
+  background: rgba(27, 19, 19, 0.55);
 }
 
 .xciv-dm__composer-pill textarea {
@@ -2686,7 +2688,7 @@ iframe.xciv-video__media {
   gap: 0.9rem;
   padding: 1.2rem;
   border: 1px solid var(--xciv-line);
-  background: rgba(21, 26, 31, 0.7);
+  background: rgba(42, 31, 31, 0.7);
   animation: xciv-rise 0.45s ease both;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -3028,7 +3030,7 @@ iframe.xciv-video__media {
   padding: 1rem 1.1rem;
   border: 1px solid var(--xciv-line);
   border-radius: 0.45rem;
-  background: rgba(12, 15, 18, 0.35);
+  background: rgba(27, 19, 19, 0.35);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -3489,7 +3491,7 @@ iframe.xciv-video__media {
   padding: 0.4rem 0.35rem;
   border: 1px solid var(--xciv-line);
   border-radius: 0.35rem;
-  background: rgba(12, 15, 18, 0.4);
+  background: rgba(27, 19, 19, 0.4);
   color: var(--xciv-muted);
   font: inherit;
   font-size: 0.8rem;
@@ -3522,7 +3524,8 @@ iframe.xciv-video__media {
 
 @media (max-width: 720px) {
   .xciv-hero__content {
-    margin: 0 1rem 8vh;
+    margin: 0;
+    width: min(100% - 2rem, 44rem);
   }
 
   .xciv-calendar__cell {
@@ -3643,8 +3646,8 @@ iframe.xciv-video__media {
   position: relative;
   aspect-ratio: 16 / 10;
   background:
-    linear-gradient(145deg, rgba(196, 163, 90, 0.28), transparent 55%),
-    linear-gradient(180deg, #1a222b, #0c0f12);
+    linear-gradient(145deg, rgba(129, 91, 90, 0.45), transparent 55%),
+    linear-gradient(180deg, #815b5a, #1b1313);
 }
 
 .xciv-event-tile__date {
@@ -3656,7 +3659,7 @@ iframe.xciv-video__media {
   min-width: 3rem;
   padding: 0.35rem 0.45rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(12, 15, 18, 0.72);
+  background: rgba(27, 19, 19, 0.72);
   backdrop-filter: blur(6px);
 }
 
