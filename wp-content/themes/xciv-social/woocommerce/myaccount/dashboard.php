@@ -19,6 +19,10 @@ $first_name = $current_user->first_name
 	? (string) $current_user->first_name
 	: (string) $current_user->display_name;
 
+$reciprocal_club   = \XCIV\Theme\Support\ReciprocalPrograms::selected_club( (int) $current_user->ID );
+$reciprocal_status = \XCIV\Theme\Support\ReciprocalPrograms::status( (int) $current_user->ID );
+$reciprocal_clubs  = \XCIV\Theme\Support\ReciprocalPrograms::clubs();
+
 $cards = array(
 	array(
 		'title' => __( 'Orders', 'xciv-social' ),
@@ -93,6 +97,52 @@ if ( function_exists( 'wc_get_orders' ) ) {
 			<a class="xciv-btn xciv-btn--primary" href="<?php echo esc_url( wc_get_endpoint_url( 'orders' ) ); ?>"><?php esc_html_e( 'View orders', 'xciv-social' ); ?></a>
 			<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( home_url( '/dashboard/' ) ); ?>"><?php esc_html_e( 'Open member dashboard', 'xciv-social' ); ?></a>
 		</div>
+	</div>
+</section>
+
+<section class="xciv-panel xciv-account-reciprocal">
+	<header class="xciv-panel__head xciv-dashboard__panel-head">
+		<div>
+			<p class="xciv-dashboard__eyebrow xciv-muted"><?php esc_html_e( 'Club reciprocal', 'xciv-social' ); ?></p>
+			<h2 class="xciv-panel__title">
+				<?php
+				echo $reciprocal_club
+					? esc_html( $reciprocal_club['label'] )
+					: esc_html__( 'Select your reciprocal club', 'xciv-social' );
+				?>
+			</h2>
+			<p class="xciv-panel__desc">
+				<?php
+				if ( $reciprocal_club ) {
+					echo esc_html( \XCIV\Theme\Support\ReciprocalPrograms::status_label( $reciprocal_status ) );
+					echo ' · ';
+					echo esc_html( $reciprocal_club['region'] );
+				} else {
+					esc_html_e( 'After The Township Backways Route and your inquiry call, checkout details for your selected club land here.', 'xciv-social' );
+				}
+				?>
+			</p>
+		</div>
+		<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'View services', 'xciv-social' ); ?></a>
+	</header>
+	<div class="xciv-panel__body">
+		<?php if ( $reciprocal_club ) : ?>
+			<p class="xciv-muted" style="margin:0 0 1rem;"><?php echo esc_html( $reciprocal_club['blurb'] ); ?></p>
+			<div class="xciv-action-row">
+				<a class="xciv-btn xciv-btn--primary" href="<?php echo esc_url( wc_get_endpoint_url( 'orders' ) ); ?>"><?php esc_html_e( 'Checkout & orders', 'xciv-social' ); ?></a>
+				<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( \XCIV\Theme\Support\ReciprocalPrograms::inquire_url( $reciprocal_club['id'] ) ); ?>" rel="noopener noreferrer"><?php esc_html_e( 'Inquiry desk', 'xciv-social' ); ?></a>
+			</div>
+		<?php else : ?>
+			<div class="xciv-account-cards xciv-account-cards--clubs">
+				<?php foreach ( $reciprocal_clubs as $club ) : ?>
+					<a class="xciv-account-card" href="<?php echo esc_url( add_query_arg( 'club', $club['id'] ) ); ?>">
+						<strong><?php echo esc_html( $club['label'] ); ?></strong>
+						<span class="xciv-muted"><?php echo esc_html( $club['region'] ); ?></span>
+						<span class="xciv-account-card__cta"><?php esc_html_e( 'Select club', 'xciv-social' ); ?></span>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
 

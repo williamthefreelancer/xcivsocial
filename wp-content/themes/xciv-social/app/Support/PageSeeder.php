@@ -112,6 +112,11 @@ final class PageSeeder {
 				'template' => 'page-templates/member-feed.php',
 			),
 			array(
+				'title'    => 'Services',
+				'slug'     => 'services',
+				'template' => 'page-templates/services.php',
+			),
+			array(
 				'title'    => 'Request Admission',
 				'slug'     => 'request-admission',
 				'template' => 'page-templates/admission.php',

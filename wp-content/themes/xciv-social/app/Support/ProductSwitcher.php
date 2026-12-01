@@ -54,7 +54,7 @@ final class ProductSwitcher {
 				'short'    => __( 'SN4', 'xciv-social' ),
 				'glyph'    => '94',
 				'blurb'    => __( 'Culture, drops & merch', 'xciv-social' ),
-				'url'      => 'https://superninetyfour.com/',
+				'url'      => 'https://www.superninetyfour.com/',
 				'current'  => false,
 				'external' => true,
 			),
