@@ -3731,3 +3731,418 @@ iframe.xciv-video__media {
   gap: 0.45rem;
 }
 
+/* —— WooCommerce My Account —— */
+
+.xciv-account__body {
+  margin-top: 0.35rem;
+}
+
+.xciv-account__layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.xciv-account__side {
+  display: grid;
+  gap: 1rem;
+  position: sticky;
+  top: 5.5rem;
+}
+
+.xciv-account__menu {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid var(--xciv-line);
+  background: rgba(42, 31, 31, 0.7);
+}
+
+.xciv-account__menu a {
+  display: block;
+  color: var(--xciv-muted);
+  text-decoration: none;
+  padding: 0.6rem 0.7rem;
+  border-left: 2px solid transparent;
+}
+
+.xciv-account__menu a:hover,
+.xciv-account__menu .is-active a,
+.xciv-account__menu li.is-active a,
+.xciv-account__menu a[aria-current="page"] {
+  color: var(--xciv-ink);
+  border-left-color: var(--xciv-accent);
+  background: rgba(196, 163, 90, 0.06);
+  text-decoration: none;
+}
+
+.xciv-account__content {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.xciv-account-welcome {
+  animation: xciv-rise 0.45s ease both;
+}
+
+.xciv-account-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.xciv-account-card {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--xciv-line);
+  background: rgba(42, 31, 31, 0.7);
+  color: var(--xciv-ink);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  animation: xciv-rise 0.45s ease both;
+}
+
+.xciv-account-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.xciv-account-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.xciv-account-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.xciv-account-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(196, 163, 90, 0.45);
+  background: rgba(42, 31, 31, 0.92);
+  text-decoration: none;
+  color: var(--xciv-ink);
+}
+
+.xciv-account-card strong {
+  font-family: var(--xciv-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.xciv-account-card__cta {
+  margin-top: 0.45rem;
+  color: var(--xciv-accent);
+  font-size: 0.92rem;
+}
+
+.xciv-account-auth {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 28rem;
+  margin: 0.5rem auto 0;
+}
+
+.xciv-account-auth--split {
+  max-width: 56rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.xciv-account-auth__panel {
+  animation: xciv-rise 0.45s ease both;
+}
+
+.xciv-account-auth__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.xciv-account-auth__lost {
+  color: var(--xciv-muted);
+  font-size: 0.92rem;
+}
+
+.xciv-account .woocommerce-MyAccount-content > h2,
+.xciv-account .woocommerce-MyAccount-content > h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--xciv-font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+}
+
+.xciv-account .woocommerce form,
+.xciv-account .woocommerce-EditAccountForm,
+.xciv-account .woocommerce-address-fields,
+.xciv-account .woocommerce-ResetPassword {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.xciv-account .woocommerce .form-row,
+.xciv-account .woocommerce-form-row {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.xciv-account .woocommerce .form-row-first,
+.xciv-account .woocommerce .form-row-last {
+  width: 100%;
+  float: none;
+}
+
+.xciv-account .woocommerce .col2-set,
+.xciv-account .u-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.xciv-account .woocommerce .col-1,
+.xciv-account .woocommerce .col-2,
+.xciv-account .u-column1,
+.xciv-account .u-column2 {
+  float: none;
+  width: auto;
+}
+
+.xciv-account .woocommerce-Address,
+.xciv-account .woocommerce-Address-title,
+.xciv-account .woocommerce-address-fields {
+  border: 1px solid var(--xciv-line);
+  background: rgba(42, 31, 31, 0.7);
+  padding: 1.15rem 1.2rem;
+}
+
+.xciv-account .woocommerce-Address-title {
+  border-bottom: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.xciv-account .woocommerce-Address-title h3 {
+  margin: 0;
+  font-family: var(--xciv-font-display);
+  font-size: 1.35rem;
+}
+
+.xciv-account .woocommerce-Address address {
+  font-style: normal;
+  line-height: 1.55;
+  color: var(--xciv-muted);
+}
+
+.xciv-account .woocommerce label,
+.xciv-account .woocommerce-form__label {
+  color: var(--xciv-ink);
+  font-size: 0.95rem;
+}
+
+.xciv-account .woocommerce .required {
+  color: var(--xciv-accent);
+  text-decoration: none;
+  border: 0;
+}
+
+.xciv-account .woocommerce input.input-text,
+.xciv-account .woocommerce textarea,
+.xciv-account .woocommerce select,
+.xciv-account .woocommerce .select2-container .select2-selection--single {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--xciv-line);
+  background: var(--xciv-bg-elevated);
+  color: var(--xciv-ink);
+  font: inherit;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.xciv-account .woocommerce input.input-text:focus,
+.xciv-account .woocommerce textarea:focus,
+.xciv-account .woocommerce select:focus {
+  outline: 1px solid var(--xciv-accent);
+  border-color: var(--xciv-accent);
+}
+
+.xciv-account .woocommerce .password-input {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--xciv-line);
+  background: var(--xciv-bg-elevated);
+}
+
+.xciv-account .woocommerce .password-input input.input-text {
+  border: 0;
+}
+
+.xciv-account .woocommerce .show-password-input {
+  border: 0;
+  background: transparent;
+  color: var(--xciv-muted);
+  padding: 0 0.85rem;
+  cursor: pointer;
+}
+
+.xciv-account .woocommerce fieldset {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--xciv-line);
+  background: rgba(27, 19, 19, 0.35);
+}
+
+.xciv-account .woocommerce legend {
+  padding: 0 0.35rem;
+  color: var(--xciv-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.xciv-account .woocommerce-Button,
+.xciv-account .woocommerce button.button,
+.xciv-account .woocommerce a.button,
+.xciv-account .woocommerce input.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--xciv-accent);
+  background: var(--xciv-accent);
+  color: var(--xciv-accent-ink);
+  font: inherit;
+  font-weight: 600;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.xciv-account .woocommerce-Button:hover,
+.xciv-account .woocommerce button.button:hover,
+.xciv-account .woocommerce a.button:hover,
+.xciv-account .woocommerce input.button:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+  background: #d4b56f;
+  border-color: #d4b56f;
+  color: var(--xciv-accent-ink);
+}
+
+.xciv-account .woocommerce a.button:not(.woocommerce-button),
+.xciv-account .woocommerce .woocommerce-button--previous,
+.xciv-account .woocommerce .woocommerce-button--next {
+  background: transparent;
+  color: var(--xciv-ink);
+  border-color: var(--xciv-line);
+  font-weight: 500;
+}
+
+.xciv-account .woocommerce table.shop_table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--xciv-line);
+  background: rgba(42, 31, 31, 0.7);
+}
+
+.xciv-account .woocommerce table.shop_table th,
+.xciv-account .woocommerce table.shop_table td {
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--xciv-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.xciv-account .woocommerce table.shop_table th {
+  color: var(--xciv-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.xciv-account .woocommerce table.shop_table tr:last-child td {
+  border-bottom: 0;
+}
+
+.xciv-account .woocommerce-info,
+.xciv-account .woocommerce-message,
+.xciv-account .woocommerce-error,
+.xciv-account .woocommerce-notices-wrapper .woocommerce-info,
+.xciv-account .woocommerce-notices-wrapper .woocommerce-message,
+.xciv-account .woocommerce-notices-wrapper .woocommerce-error {
+  margin: 0 0 1rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--xciv-line);
+  background: rgba(42, 31, 31, 0.85);
+  color: var(--xciv-ink);
+  list-style: none;
+}
+
+.xciv-account .woocommerce-error {
+  border-color: rgba(226, 161, 154, 0.35);
+}
+
+.xciv-account .woocommerce-message {
+  border-color: rgba(196, 163, 90, 0.35);
+}
+
+.xciv-account .woocommerce-info::before,
+.xciv-account .woocommerce-message::before,
+.xciv-account .woocommerce-error::before {
+  display: none;
+}
+
+.xciv-account .woocommerce-Orders-table__cell-order-actions .button,
+.xciv-account .woocommerce-orders-table__cell-order-actions .button {
+  margin: 0.15rem 0.25rem 0.15rem 0;
+}
+
+.xciv-account .woocommerce-MyAccount-content > p {
+  margin: 0 0 0.85rem;
+  line-height: 1.55;
+  color: var(--xciv-muted);
+}
+
+.xciv-account .woocommerce-MyAccount-content > p a {
+  color: var(--xciv-accent);
+}
+
+@media (max-width: 960px) {
+  .xciv-account__layout,
+  .xciv-account-auth--split,
+  .xciv-account-cards,
+  .xciv-account .woocommerce .col2-set,
+  .xciv-account .u-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .xciv-account__side {
+    position: static;
+  }
+
+  .xciv-account__menu {
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  }
+}
+
