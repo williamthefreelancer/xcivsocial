@@ -5,8 +5,6 @@
  * @package XCIV_Social
  */
 
-use XCIV\Theme\Support\ReciprocalPrograms;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -33,10 +31,10 @@ $items = array(
 	),
 	array(
 		'slug'     => 'services',
-		'url'      => home_url( '/services/' ),
+		'url'      => 'https://thesuperninetyfoureventscompany.com',
 		'label'    => __( 'Services', 'xciv-social' ),
 		'icon'     => 'services',
-		'dropdown' => true,
+		'external' => true,
 	),
 	array(
 		'slug'  => 'people',
@@ -64,10 +62,6 @@ if ( is_page() ) {
 	$current = get_post_field( 'post_name', get_queried_object_id() );
 }
 
-$reciprocal_clubs   = ReciprocalPrograms::clubs();
-$selected_club_id   = ReciprocalPrograms::selected_club_id();
-$services_is_active = in_array( $current, array( 'services' ), true );
-
 /**
  * Render a simple line icon.
  *
@@ -93,74 +87,19 @@ $render_icon = static function ( string $name ): void {
 			<?php
 			$active_slugs = array_merge( array( $item['slug'] ), $item['also'] ?? array() );
 			$is_active    = in_array( $current, $active_slugs, true );
-			$has_dropdown = ! empty( $item['dropdown'] );
+			$is_external  = ! empty( $item['external'] );
 			?>
-			<?php if ( $has_dropdown ) : ?>
-				<div class="xciv-sidebar__item xciv-sidebar__item--dropdown<?php echo $services_is_active ? ' is-active' : ''; ?>" data-xciv-sidebar-dropdown>
-					<button
-						type="button"
-						class="xciv-sidebar__link xciv-sidebar__trigger<?php echo $services_is_active ? ' is-active' : ''; ?>"
-						data-xciv-sidebar-dropdown-trigger
-						aria-expanded="false"
-						aria-haspopup="menu"
-						aria-controls="xciv-sidebar-services-menu"
-						aria-label="<?php echo esc_attr( $item['label'] ); ?>"
-						title="<?php echo esc_attr( $item['label'] ); ?>"
-					>
-						<span class="xciv-sidebar__icon"><?php $render_icon( $item['icon'] ); ?></span>
-						<span class="xciv-sidebar__label"><?php echo esc_html( $item['label'] ); ?></span>
-					</button>
-					<div
-						id="xciv-sidebar-services-menu"
-						class="xciv-sidebar__menu"
-						data-xciv-sidebar-dropdown-menu
-						role="menu"
-						aria-label="<?php esc_attr_e( 'Reciprocal programs', 'xciv-social' ); ?>"
-						hidden
-					>
-						<a
-							class="xciv-sidebar__menu-link"
-							role="menuitem"
-							href="<?php echo esc_url( $item['url'] ); ?>"
-						>
-							<span class="xciv-sidebar__menu-label"><?php esc_html_e( 'All reciprocal programs', 'xciv-social' ); ?></span>
-							<span class="xciv-sidebar__menu-blurb"><?php esc_html_e( 'Path, clubs & inquiry', 'xciv-social' ); ?></span>
-						</a>
-						<?php foreach ( $reciprocal_clubs as $club ) : ?>
-							<?php $is_selected = $selected_club_id === $club['id']; ?>
-							<a
-								class="xciv-sidebar__menu-link<?php echo $is_selected ? ' is-current' : ''; ?>"
-								role="menuitem"
-								href="<?php echo esc_url( ReciprocalPrograms::services_url( $club['id'] ) ); ?>"
-								<?php echo $is_selected ? 'aria-current="true"' : ''; ?>
-							>
-								<span class="xciv-sidebar__menu-label"><?php echo esc_html( $club['label'] ); ?></span>
-								<span class="xciv-sidebar__menu-blurb"><?php echo esc_html( $club['region'] ); ?></span>
-							</a>
-						<?php endforeach; ?>
-						<a
-							class="xciv-sidebar__menu-link xciv-sidebar__menu-link--accent"
-							role="menuitem"
-							href="<?php echo esc_url( ReciprocalPrograms::inquire_url( $selected_club_id ) ); ?>"
-							rel="noopener noreferrer"
-						>
-							<span class="xciv-sidebar__menu-label"><?php esc_html_e( 'Start inquiry', 'xciv-social' ); ?></span>
-							<span class="xciv-sidebar__menu-blurb"><?php esc_html_e( 'Name & phone on Club Circuit', 'xciv-social' ); ?></span>
-						</a>
-					</div>
-				</div>
-			<?php else : ?>
-				<a
-					class="xciv-sidebar__link<?php echo $is_active ? ' is-active' : ''; ?>"
-					href="<?php echo esc_url( $item['url'] ); ?>"
-					aria-label="<?php echo esc_attr( $item['label'] ); ?>"
-					<?php echo $is_active ? ' aria-current="page"' : ''; ?>
-					title="<?php echo esc_attr( $item['label'] ); ?>"
-				>
-					<span class="xciv-sidebar__icon"><?php $render_icon( $item['icon'] ); ?></span>
-					<span class="xciv-sidebar__label"><?php echo esc_html( $item['label'] ); ?></span>
-				</a>
-			<?php endif; ?>
+			<a
+				class="xciv-sidebar__link<?php echo $is_active ? ' is-active' : ''; ?>"
+				href="<?php echo esc_url( $item['url'] ); ?>"
+				aria-label="<?php echo esc_attr( $item['label'] ); ?>"
+				<?php echo $is_active ? ' aria-current="page"' : ''; ?>
+				<?php echo $is_external ? ' rel="noopener noreferrer"' : ''; ?>
+				title="<?php echo esc_attr( $item['label'] ); ?>"
+			>
+				<span class="xciv-sidebar__icon"><?php $render_icon( $item['icon'] ); ?></span>
+				<span class="xciv-sidebar__label"><?php echo esc_html( $item['label'] ); ?></span>
+			</a>
 		<?php endforeach; ?>
 	</nav>
 </aside>
