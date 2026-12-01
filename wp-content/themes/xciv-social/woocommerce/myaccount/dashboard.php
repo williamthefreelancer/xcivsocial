@@ -9,12 +9,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$allowed_html = array(
-	'a' => array(
-		'href' => array(),
-	),
-);
-
 $first_name = $current_user->first_name
 	? (string) $current_user->first_name
 	: (string) $current_user->display_name;
@@ -26,29 +20,29 @@ $reciprocal_clubs  = \XCIV\Theme\Support\ReciprocalPrograms::clubs();
 $cards = array(
 	array(
 		'title' => __( 'Orders', 'xciv-social' ),
-		'desc'  => __( 'View recent purchases and track fulfillment.', 'xciv-social' ),
+		'desc'  => __( 'Purchases and fulfillment.', 'xciv-social' ),
 		'url'   => wc_get_endpoint_url( 'orders' ),
-		'cta'   => __( 'View orders', 'xciv-social' ),
+		'cta'   => __( 'View', 'xciv-social' ),
 	),
 	array(
 		'title' => __( 'Addresses', 'xciv-social' ),
 		'desc'  => wc_shipping_enabled()
-			? __( 'Manage shipping and billing destinations.', 'xciv-social' )
-			: __( 'Manage your billing address.', 'xciv-social' ),
+			? __( 'Shipping and billing.', 'xciv-social' )
+			: __( 'Billing destination.', 'xciv-social' ),
 		'url'   => wc_get_endpoint_url( 'edit-address' ),
-		'cta'   => __( 'Edit addresses', 'xciv-social' ),
+		'cta'   => __( 'Edit', 'xciv-social' ),
 	),
 	array(
 		'title' => __( 'Account details', 'xciv-social' ),
-		'desc'  => __( 'Update your name, email, and password.', 'xciv-social' ),
+		'desc'  => __( 'Name, email, password.', 'xciv-social' ),
 		'url'   => wc_get_endpoint_url( 'edit-account' ),
-		'cta'   => __( 'Edit details', 'xciv-social' ),
+		'cta'   => __( 'Update', 'xciv-social' ),
 	),
 	array(
 		'title' => __( 'Downloads', 'xciv-social' ),
-		'desc'  => __( 'Access digital files tied to your purchases.', 'xciv-social' ),
+		'desc'  => __( 'Files from purchases.', 'xciv-social' ),
 		'url'   => wc_get_endpoint_url( 'downloads' ),
-		'cta'   => __( 'Open downloads', 'xciv-social' ),
+		'cta'   => __( 'Open', 'xciv-social' ),
 	),
 );
 
@@ -67,40 +61,7 @@ if ( function_exists( 'wc_get_orders' ) ) {
 }
 ?>
 
-<section class="xciv-panel xciv-dashboard__feature xciv-account-welcome">
-	<header class="xciv-panel__head">
-		<p class="xciv-dashboard__eyebrow xciv-muted"><?php esc_html_e( 'Membership desk', 'xciv-social' ); ?></p>
-		<h2 class="xciv-panel__title">
-			<?php
-			printf(
-				/* translators: %s: member first name */
-				esc_html__( 'Welcome back, %s', 'xciv-social' ),
-				esc_html( $first_name )
-			);
-			?>
-		</h2>
-		<p class="xciv-panel__desc">
-			<?php esc_html_e( 'Your commerce desk for orders, addresses, downloads, and login details.', 'xciv-social' ); ?>
-		</p>
-	</header>
-	<div class="xciv-panel__body">
-		<p class="xciv-muted" style="margin:0 0 1rem;">
-			<?php
-			printf(
-				/* translators: 1: logout url */
-				wp_kses( __( 'Not you? <a href="%1$s">Log out</a> of this session.', 'xciv-social' ), $allowed_html ),
-				esc_url( wc_logout_url() )
-			);
-			?>
-		</p>
-		<div class="xciv-action-row">
-			<a class="xciv-btn xciv-btn--primary" href="<?php echo esc_url( wc_get_endpoint_url( 'orders' ) ); ?>"><?php esc_html_e( 'View orders', 'xciv-social' ); ?></a>
-			<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( home_url( '/dashboard/' ) ); ?>"><?php esc_html_e( 'Open member dashboard', 'xciv-social' ); ?></a>
-		</div>
-	</div>
-</section>
-
-<section class="xciv-panel xciv-account-reciprocal">
+<section class="xciv-panel xciv-account-reciprocal xciv-account-reciprocal--lead">
 	<header class="xciv-panel__head xciv-dashboard__panel-head">
 		<div>
 			<p class="xciv-dashboard__eyebrow xciv-muted"><?php esc_html_e( 'Club reciprocal', 'xciv-social' ); ?></p>
@@ -118,12 +79,12 @@ if ( function_exists( 'wc_get_orders' ) ) {
 					echo ' · ';
 					echo esc_html( $reciprocal_club['region'] );
 				} else {
-					esc_html_e( 'After The Township Backways Route and your inquiry call, checkout details for your selected club land here.', 'xciv-social' );
+					esc_html_e( 'After The Township Backways Route and your inquiry call, checkout for the selected club lands here.', 'xciv-social' );
 				}
 				?>
 			</p>
 		</div>
-		<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'View services', 'xciv-social' ); ?></a>
+		<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services path', 'xciv-social' ); ?></a>
 	</header>
 	<div class="xciv-panel__body">
 		<?php if ( $reciprocal_club ) : ?>
@@ -147,11 +108,18 @@ if ( function_exists( 'wc_get_orders' ) ) {
 </section>
 
 <section class="xciv-panel xciv-account-panels">
-	<header class="xciv-panel__head xciv-dashboard__panel-head">
-		<div>
-			<h2 class="xciv-panel__title"><?php esc_html_e( 'Account panels', 'xciv-social' ); ?></h2>
-			<p class="xciv-panel__desc"><?php esc_html_e( 'Shortcuts into the parts of your membership you manage here.', 'xciv-social' ); ?></p>
-		</div>
+	<header class="xciv-panel__head">
+		<p class="xciv-dashboard__eyebrow xciv-muted"><?php esc_html_e( 'Commerce desk', 'xciv-social' ); ?></p>
+		<h2 class="xciv-panel__title">
+			<?php
+			printf(
+				/* translators: %s: member first name */
+				esc_html__( 'Hello, %s', 'xciv-social' ),
+				esc_html( $first_name )
+			);
+			?>
+		</h2>
+		<p class="xciv-panel__desc"><?php esc_html_e( 'Orders, addresses, downloads, and login details.', 'xciv-social' ); ?></p>
 	</header>
 	<div class="xciv-panel__body">
 		<div class="xciv-account-cards">
@@ -170,7 +138,7 @@ if ( function_exists( 'wc_get_orders' ) ) {
 	<header class="xciv-panel__head xciv-dashboard__panel-head">
 		<div>
 			<h2 class="xciv-panel__title"><?php esc_html_e( 'Recent orders', 'xciv-social' ); ?></h2>
-			<p class="xciv-panel__desc"><?php esc_html_e( 'Latest purchases tied to this membership.', 'xciv-social' ); ?></p>
+			<p class="xciv-panel__desc"><?php esc_html_e( 'Latest purchases on this membership.', 'xciv-social' ); ?></p>
 		</div>
 		<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( wc_get_endpoint_url( 'orders' ) ); ?>"><?php esc_html_e( 'View all', 'xciv-social' ); ?></a>
 	</header>
@@ -220,7 +188,7 @@ if ( function_exists( 'wc_get_orders' ) ) {
 			</ul>
 		<?php else : ?>
 			<p class="xciv-muted" style="margin:0;">
-				<?php esc_html_e( 'No orders yet. When you purchase an event or product, it will show up here.', 'xciv-social' ); ?>
+				<?php esc_html_e( 'No orders yet. Event and product purchases will appear here.', 'xciv-social' ); ?>
 			</p>
 		<?php endif; ?>
 	</div>

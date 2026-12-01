@@ -3822,25 +3822,59 @@ iframe.xciv-video__media {
   margin-top: 0;
 }
 
+.xciv-account__head {
+  margin-bottom: 0.25rem;
+}
+
+.xciv-account__head h1 {
+  margin-bottom: 0.35rem;
+}
+
 .xciv-account.xciv-dashboard .xciv-account__layout {
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
+  gap: 1.5rem;
+  grid-template-columns: minmax(15rem, 0.78fr) minmax(0, 1.7fr);
 }
 
 .xciv-account__aside {
-  display: grid;
-  gap: 1rem;
   position: sticky;
   top: 5.5rem;
+}
+
+.xciv-account-rail {
+  display: grid;
+  gap: 0.85rem;
 }
 
 .xciv-account__identity .xciv-settings__identity {
   border: 0;
   background: transparent;
   padding: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: center;
 }
 
 .xciv-account__identity .xciv-dashboard__eyebrow {
   margin-bottom: 0.15rem;
+}
+
+.xciv-account__identity strong,
+.xciv-account__identity small {
+  display: block;
+}
+
+.xciv-account__nav-panel {
+  padding-top: 1rem;
+}
+
+.xciv-account__nav-panel .xciv-panel__head {
+  padding-bottom: 0.15rem;
+}
+
+.xciv-account__nav-panel .xciv-panel__title {
+  font-size: 1.15rem;
 }
 
 .xciv-account__nav-panel .xciv-panel__body {
@@ -3852,15 +3886,16 @@ iframe.xciv-video__media {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .xciv-account__menu a {
   display: block;
   color: var(--xciv-muted);
   text-decoration: none;
-  padding: 0.6rem 0.7rem;
+  padding: 0.65rem 0.75rem;
   border-left: 2px solid transparent;
+  border-radius: 0 0.35rem 0.35rem 0;
 }
 
 .xciv-account__menu a:hover,
@@ -3869,7 +3904,26 @@ iframe.xciv-video__media {
 .xciv-account__menu a[aria-current="page"] {
   color: var(--xciv-ink);
   border-left-color: var(--xciv-accent);
-  background: rgba(196, 163, 90, 0.06);
+  background: rgba(196, 163, 90, 0.08);
+  text-decoration: none;
+}
+
+.xciv-account-rail__links {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.15rem 0.15rem 0.35rem;
+}
+
+.xciv-account-rail__link {
+  color: var(--xciv-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.55rem;
+}
+
+.xciv-account-rail__link:hover,
+.xciv-account-rail__link:focus-visible {
+  color: var(--xciv-accent);
   text-decoration: none;
 }
 
@@ -3954,40 +4008,34 @@ iframe.xciv-video__media {
   margin: 0 0 0.35rem;
 }
 
-.xciv-account-reciprocal {
-  margin-bottom: 1.25rem;
+.xciv-account-reciprocal--lead {
+  border-color: rgba(196, 163, 90, 0.28);
+  background:
+    radial-gradient(ellipse 70% 80% at 100% 0%, rgba(196, 163, 90, 0.1), transparent 55%),
+    rgba(42, 31, 31, 0.78);
 }
 
 .xciv-account-cards--clubs {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.xciv-account-welcome {
-  animation: xciv-rise 0.45s ease both;
-}
-
-.xciv-account-welcome .xciv-action-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
 .xciv-account-panels,
-.xciv-account-orders {
+.xciv-account-orders,
+.xciv-account-reciprocal {
   animation: xciv-rise 0.45s ease both;
 }
 
 .xciv-account-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .xciv-account-card {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.35rem;
   align-content: start;
-  padding: 1.05rem 1.1rem;
+  padding: 1rem 1.05rem;
   border: 1px solid var(--xciv-line);
   background: rgba(27, 19, 19, 0.35);
   color: var(--xciv-ink);

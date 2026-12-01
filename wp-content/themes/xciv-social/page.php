@@ -16,33 +16,25 @@ $logged_in  = is_user_logged_in();
 	<?php while ( have_posts() ) : ?>
 		<?php the_post(); ?>
 		<?php if ( $is_account ) : ?>
-			<header class="xciv-section-head xciv-section-head--split">
+			<header class="xciv-section-head xciv-account__head">
 				<div>
+					<p class="xciv-dashboard__eyebrow xciv-muted"><?php esc_html_e( 'Membership', 'xciv-social' ); ?></p>
 					<h1><?php the_title(); ?></h1>
 					<p>
 						<?php
 						if ( $logged_in && function_exists( 'is_wc_endpoint_url' ) && ! is_wc_endpoint_url() ) {
-							$current = wp_get_current_user();
-							$first   = $current->first_name ? $current->first_name : $current->display_name;
-							printf(
-								/* translators: %s: member first name */
-								esc_html__( 'Welcome back, %s — orders, addresses, and membership login details.', 'xciv-social' ),
-								esc_html( (string) $first )
-							);
+							esc_html_e( 'Reciprocal club hold, orders, and login details.', 'xciv-social' );
 						} else {
 							echo esc_html( WooTheme::account_subtitle() );
 						}
 						?>
 					</p>
 				</div>
-				<div class="xciv-section-head__actions">
-					<?php if ( $logged_in ) : ?>
-						<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( home_url( '/dashboard/' ) ); ?>"><?php esc_html_e( 'Member dashboard', 'xciv-social' ); ?></a>
-						<a class="xciv-btn xciv-btn--primary" href="<?php echo esc_url( home_url( '/messages/' ) ); ?>"><?php esc_html_e( 'Messages', 'xciv-social' ); ?></a>
-					<?php else : ?>
+				<?php if ( ! $logged_in ) : ?>
+					<div class="xciv-section-head__actions">
 						<a class="xciv-btn xciv-btn--ghost" href="<?php echo esc_url( home_url( '/request-admission/' ) ); ?>"><?php esc_html_e( 'Request Admission', 'xciv-social' ); ?></a>
-					<?php endif; ?>
-				</div>
+					</div>
+				<?php endif; ?>
 			</header>
 			<div class="xciv-account__body">
 				<?php the_content(); ?>
