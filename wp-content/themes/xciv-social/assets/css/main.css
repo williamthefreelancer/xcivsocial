@@ -69,8 +69,13 @@ a:hover {
   top: 0;
   z-index: 20;
   backdrop-filter: blur(10px);
-  background: rgba(27, 19, 19, 0.82);
-  border-bottom: 1px solid var(--xciv-line);
+  background:
+    linear-gradient(
+      165deg,
+      rgba(129, 91, 90, 0.94) 0%,
+      rgba(27, 19, 19, 0.96) 72%
+    );
+  border-bottom: 1px solid rgba(129, 91, 90, 0.35);
 }
 
 .xciv-header__inner,
