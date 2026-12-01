@@ -29,6 +29,16 @@ final class ProductSwitcher {
 				'external' => false,
 			),
 			array(
+				'id'       => 'clubcircuit',
+				'label'    => __( 'Club Circuit', 'xciv-social' ),
+				'short'    => __( 'Clubs', 'xciv-social' ),
+				'glyph'    => 'CC',
+				'blurb'    => __( 'Private events & reciprocal clubs', 'xciv-social' ),
+				'url'      => 'https://www.thesuperninetyfoureventscompany.com/',
+				'current'  => false,
+				'external' => true,
+			),
+			array(
 				'id'       => 'courier',
 				'label'    => __( 'XCIV Courier', 'xciv-social' ),
 				'short'    => __( 'Courier', 'xciv-social' ),
