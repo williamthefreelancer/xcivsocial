@@ -1,0 +1,318 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
+
+:root {
+  --xciv-bg: #1b1313;
+  --xciv-bg-elevated: #2a1f1f;
+  --xciv-ink: #f2efe8;
+  --xciv-muted: #b5a8a7;
+  --xciv-accent: #c4a35a;
+  --xciv-accent-ink: #1b1313;
+  --xciv-line: rgba(242, 239, 232, 0.12);
+  --xciv-font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --xciv-font-body: "DM Sans", "Segoe UI", sans-serif;
+  --xciv-bg-gradient:
+    radial-gradient(1200px 600px at 85% -8%, rgba(129, 91, 90, 0.55), transparent 58%),
+    radial-gradient(900px 520px at 0% 100%, rgba(129, 91, 90, 0.28), transparent 52%),
+    linear-gradient(165deg, #815b5a 0%, #1b1313 52%, #1b1313 100%);
+}
+
+@keyframes xciv-login-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes xciv-login-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.login {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--xciv-font-body);
+  color: var(--xciv-ink);
+  background: var(--xciv-bg-gradient);
+  background-attachment: fixed;
+  animation: xciv-login-fade 1s ease both;
+}
+
+body.login #login {
+  width: min(100% - 2rem, 24rem);
+  padding: 4rem 0 2.5rem;
+  animation: xciv-login-rise 0.85s ease 0.12s both;
+}
+
+/* —— Brand mark —— */
+
+body.login #login h1 {
+  margin: 0 0 0.35rem;
+}
+
+body.login #login h1 a {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 7.35rem;
+  margin: 0 auto 0.35rem;
+  background-size: 4.5rem auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+  text-indent: -9999px;
+  overflow: visible;
+  outline: none;
+  transition: opacity 0.25s ease;
+}
+
+body.login #login h1 a:hover,
+body.login #login h1 a:focus {
+  opacity: 0.92;
+}
+
+body.login #login h1 a::after {
+  content: "XCIV Social";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-indent: 0;
+  font-family: var(--xciv-font-display);
+  font-size: clamp(1.55rem, 5vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--xciv-ink);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+body.login .xciv-login-intro {
+  margin: 0.35rem 0 1.35rem;
+  color: var(--xciv-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* —— Form card —— */
+
+body.login form {
+  margin-top: 0.35rem;
+  padding: 1.5rem 1.35rem 1.4rem;
+  border: 1px solid var(--xciv-line);
+  background: rgba(42, 31, 31, 0.92);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+body.login label {
+  color: var(--xciv-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+body.login form .input,
+body.login input[type="text"],
+body.login input[type="password"],
+body.login input[type="email"] {
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--xciv-line);
+  border-radius: 0;
+  background: var(--xciv-bg);
+  color: var(--xciv-ink);
+  font-size: 1rem;
+  font-family: inherit;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+body.login form .input:focus,
+body.login input[type="text"]:focus,
+body.login input[type="password"]:focus,
+body.login input[type="email"]:focus {
+  border-color: var(--xciv-accent);
+  background: var(--xciv-bg-elevated);
+  box-shadow: none;
+  outline: none;
+}
+
+body.login .wp-pwd {
+  position: relative;
+}
+
+body.login .button.wp-hide-pw {
+  color: var(--xciv-muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.login .button.wp-hide-pw:hover,
+body.login .button.wp-hide-pw:focus {
+  color: var(--xciv-ink) !important;
+}
+
+body.login .forgetmenot {
+  margin-top: 0.15rem;
+  float: none;
+}
+
+body.login .forgetmenot label {
+  color: var(--xciv-muted);
+  font-size: 0.9rem;
+}
+
+body.login input[type="checkbox"] {
+  border-color: var(--xciv-line);
+  background: var(--xciv-bg);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.login input[type="checkbox"]:checked {
+  background: var(--xciv-accent);
+  border-color: var(--xciv-accent);
+}
+
+body.login .submit {
+  margin-top: 1rem;
+  float: none;
+}
+
+body.login .submit .button-primary,
+body.login .button-primary {
+  width: 100%;
+  float: none;
+  margin: 0;
+  padding: 0.8rem 1.25rem;
+  height: auto;
+  min-height: 0;
+  line-height: 1.3;
+  border: 1px solid var(--xciv-accent);
+  border-radius: 0;
+  background: var(--xciv-accent);
+  color: var(--xciv-accent-ink);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+body.login .submit .button-primary:hover,
+body.login .submit .button-primary:focus,
+body.login .button-primary:hover,
+body.login .button-primary:focus {
+  background: #d4b56e;
+  border-color: #d4b56e;
+  color: var(--xciv-accent-ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+body.login .submit .button-primary:active,
+body.login .button-primary:active {
+  transform: translateY(0);
+}
+
+/* —— Notices —— */
+
+body.login #login_error,
+body.login .message,
+body.login .success {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--xciv-line);
+  border-left-width: 3px;
+  border-radius: 0;
+  background: rgba(42, 31, 31, 0.92);
+  box-shadow: none;
+  color: var(--xciv-ink);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+body.login #login_error {
+  border-left-color: #c45a5a;
+}
+
+body.login .message,
+body.login .success {
+  border-left-color: var(--xciv-accent);
+}
+
+body.login #login_error a,
+body.login .message a,
+body.login .success a {
+  color: var(--xciv-accent);
+}
+
+/* —— Footer links —— */
+
+body.login #nav,
+body.login #backtoblog {
+  margin: 1rem 0 0;
+  padding: 0;
+  text-align: center;
+}
+
+body.login #nav a,
+body.login #backtoblog a,
+body.login .privacy-policy-page-link a {
+  color: var(--xciv-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+body.login #nav a:hover,
+body.login #backtoblog a:hover,
+body.login .privacy-policy-page-link a:hover {
+  color: var(--xciv-ink);
+  text-decoration: underline;
+}
+
+body.login .privacy-policy-page-link {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+body.login #login #backtoblog {
+  margin-top: 0.65rem;
+}
+
+/* Hide stock WordPress mark / dashicons branding cue */
+body.login .language-switcher {
+  margin-top: 1.5rem;
+}
+
+body.login .language-switcher label .dashicons {
+  color: var(--xciv-muted);
+}
+
+body.login .language-switcher select {
+  border: 1px solid var(--xciv-line);
+  border-radius: 0;
+  background: var(--xciv-bg-elevated);
+  color: var(--xciv-ink);
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  body.login #login {
+    padding-top: 2.75rem;
+  }
+
+  body.login form {
+    padding: 1.25rem 1.1rem 1.2rem;
+  }
+}
