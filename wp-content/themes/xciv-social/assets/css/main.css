@@ -546,7 +546,15 @@ body.admin-bar .xciv-sidebar {
   padding: 1.25rem;
   border: 1px solid var(--xciv-line);
   background: rgba(42, 31, 31, 0.7);
+}
+
+.xciv-step.is-active {
   animation: xciv-rise 0.45s ease both;
+}
+
+/* display:grid on these blocks overrides the hidden attribute otherwise */
+.xciv-admission [hidden] {
+  display: none !important;
 }
 
 .xciv-admission__head {
